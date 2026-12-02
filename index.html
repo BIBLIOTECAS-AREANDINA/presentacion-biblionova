@@ -59,26 +59,113 @@ section.dark::before,section.dark::after{color:#B9C3D1}
 .flowtitle{font-size:34px;font-weight:700;margin:0 0 6px;color:#22344D}
 .flowdesc{font-size:26px;margin:0 0 14px;color:#566478;line-height:1.3}
 .bars{display:flex;flex-direction:row;gap:0;height:16px;margin-bottom:56px}
+.esp{background:#FFFFFF;border:2px solid #E3DFD5;border-radius:20px;padding:24px 32px;display:flex;flex-direction:row;gap:36px;align-items:center}
+.esp-l{width:430px;display:flex;flex-direction:column;gap:8px}
+.esp-city{font-size:44px;font-weight:700;margin:0;line-height:1.05}
+.esp-t{font-size:32px;font-weight:700;line-height:1.15;margin:0;color:#22344D}
+.esp-d{flex:1;font-size:27px;line-height:1.35;margin:0;color:#22344D}
+.esp-r{width:470px;display:flex;flex-direction:column;gap:10px}
+.esp-k{font-size:24px;font-weight:700;margin:0;color:#566478;letter-spacing:1px}
+.chips{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px}
+.chip{font-size:24px;margin:0;background:#FDF0DC;color:#22344D;padding:4px 14px;border-radius:20px}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes grow{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:translateX(0)}}
+.eyebrow{animation:grow .5s both}
+h1,h2{animation:rise .6s .1s both}
+.sub{animation:rise .6s .25s both}
+.head .pill,.head .new{animation:pop .5s .45s both}
+.lead{animation:rise .6s .3s both}
+.side .card{animation:rise .6s both}
+.side .card:nth-child(1){animation-delay:.45s}
+.side .card:nth-child(2){animation-delay:.6s}
+.side .card:nth-child(3){animation-delay:.75s}
+.tile{animation:pop .5s both}
+.tiles .tile:nth-child(1),.tiles3 .tile:nth-child(1){animation-delay:.2s}
+.tiles .tile:nth-child(2),.tiles3 .tile:nth-child(2){animation-delay:.28s}
+.tiles .tile:nth-child(3),.tiles3 .tile:nth-child(3){animation-delay:.36s}
+.tiles .tile:nth-child(4),.tiles3 .tile:nth-child(4){animation-delay:.44s}
+.tiles .tile:nth-child(5),.tiles3 .tile:nth-child(5){animation-delay:.52s}
+.tiles .tile:nth-child(6){animation-delay:.6s}
+.tiles .tile:nth-child(7){animation-delay:.68s}
+.col h3{animation:rise .5s .2s both}
+.col .row{animation:rise .5s both}
+.col .row:nth-child(2){animation-delay:.3s}
+.col .row:nth-child(3){animation-delay:.37s}
+.col .row:nth-child(4){animation-delay:.44s}
+.col .row:nth-child(5){animation-delay:.51s}
+.col .row:nth-child(6){animation-delay:.58s}
+.col .row:nth-child(7){animation-delay:.65s}
+.col .row:nth-child(8){animation-delay:.72s}
+.stat{animation:rise .6s both}
+.stats .stat:nth-child(1){animation-delay:.4s}
+.stats .stat:nth-child(2){animation-delay:.55s}
+.stats .stat:nth-child(3){animation-delay:.7s}
+.stats .stat:nth-child(4){animation-delay:.85s}
+.step{animation:pop .5s both}
+.flow .step:nth-child(1){animation-delay:.3s}
+.flow .step:nth-child(2){animation-delay:.4s}
+.flow .step:nth-child(3){animation-delay:.5s}
+.flow .step:nth-child(4){animation-delay:.6s}
+.esp{animation:rise .6s both}
+.esp.e1{animation-delay:.4s}
+.esp.e2{animation-delay:.6s}
+.chip{animation:pop .4s both}
+.chip:nth-child(1){animation-delay:.9s}
+.chip:nth-child(2){animation-delay:.96s}
+.chip:nth-child(3){animation-delay:1.02s}
+.chip:nth-child(4){animation-delay:1.08s}
+.chip:nth-child(5){animation-delay:1.14s}
+.chip:nth-child(6){animation-delay:1.2s}
+.chip:nth-child(7){animation-delay:1.26s}
 
 section.slide-x::after{content:attr(data-n)}
 html,body{margin:0;height:100%;background:#0f1a2b;overflow:hidden}
 #stage{position:fixed;inset:0}
-section.slide-x{position:absolute;left:50%;top:50%;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none;transform-origin:center center}
-section.slide-x.active{display:flex}
+section.slide-x{position:absolute;left:50%;top:50%;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none;transform-origin:center center;
+ background-image:linear-gradient(90deg,#7AB62E 0 33.33%,#E6007E 33.33% 66.66%,#F29A2E 66.66% 100%);background-size:100% 12px;background-repeat:no-repeat}
+section.slide-x.active{display:flex;animation:sIn .45s ease both}
 section.slide-x aside{display:none}
-#bar{position:fixed;left:0;right:0;bottom:0;height:6px;background:#ffffff22}
-#bar i{display:block;height:100%;background:#E6007E;width:0}
+@keyframes sIn{from{opacity:0}to{opacity:1}}
+@keyframes float{to{transform:translate(-90px,70px) scale(1.18)}}
+section.slide-x *{animation-fill-mode:backwards!important}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.38;pointer-events:none;z-index:0;animation:float 14s ease-in-out infinite alternate!important}
+.b1{width:560px;height:560px;background:#E6007E;right:-140px;top:-140px}
+.b2{width:460px;height:460px;background:#7AB62E;right:380px;bottom:-220px;animation-delay:-5s!important}
+.b3{width:400px;height:400px;background:#F29A2E;right:-80px;bottom:80px;animation-delay:-9s!important}
+section.dark>*:not(.blob){position:relative;z-index:1}
+.card,.tile,.row,.esp,.step,.chip,.stat{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease}
+.card:hover,.tile:hover,.row:hover,.esp:hover,.step:hover{transform:translateY(-6px);box-shadow:0 16px 34px #22344D26;border-color:var(--c,#E6007E)}
+.chip:hover{background:#F29A2E;transform:scale(1.1)}
+.stat:hover{transform:translateY(-6px)}
+[data-go]{cursor:pointer}
+.tile[data-go]:hover::after,.row[data-go]:hover::after{content:"Ver detalle →";font-size:24px;font-weight:700;color:var(--d,#C4006C)}
+#mbtn,#back{position:fixed;top:14px;z-index:20;border:0;border-radius:24px;padding:10px 20px;font:700 16px 'DM Sans',sans-serif;cursor:pointer;background:#22344Dcc;color:#fff;backdrop-filter:blur(6px)}
+#mbtn{right:14px}#back{left:14px;display:none;background:#E6007Ecc}
+#mbtn:hover,#back:hover{background:#E6007E}
+#menu{position:fixed;inset:0;z-index:30;background:#0f1a2bf2;display:none;overflow:auto;padding:40px}
+#menu.open{display:block}
+#menu h4{color:#fff;font:700 28px 'DM Sans',sans-serif;margin:0 0 24px}
+#menu .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+#menu a{display:flex;gap:12px;align-items:center;background:#ffffff14;color:#fff;border-radius:14px;padding:14px 16px;font:500 16px 'DM Sans',sans-serif;cursor:pointer;border:2px solid transparent;transition:.2s}
+#menu a:hover{background:#ffffff26;border-color:#E6007E;transform:translateY(-3px)}
+#menu a b{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#22344D;background:#fff}
+#menu a.p1 b{background:#7AB62E}#menu a.p2 b{background:#E6007E;color:#fff}#menu a.p3 b{background:#F29A2E}
+#bar{position:fixed;left:0;right:0;bottom:0;height:6px;background:#ffffff22;z-index:10}
+#bar i{display:block;height:100%;background:#E6007E;width:0;transition:width .4s ease}
 #hint{position:fixed;right:16px;bottom:14px;color:#ffffff99;font:14px 'DM Sans',sans-serif;z-index:5}
+@media(prefers-reduced-motion:reduce){section.slide-x *,section.slide-x{animation:none!important}}
 @media print{
   @page{size:1920px 1080px;margin:0}
   html,body{height:auto;overflow:visible;background:#fff}
   #stage{position:static}
-  section.slide-x{position:relative;left:0;top:0;display:flex!important;transform:none!important;page-break-after:always;break-after:page}
-  #bar,#hint{display:none}
+  section.slide-x{position:relative;left:0;top:0;display:flex!important;transform:none!important;page-break-after:always;break-after:page;animation:none!important}
+  section.slide-x *{animation:none!important}
+  #bar,#hint,#mbtn,#back,#menu{display:none!important}
 }
 </style></head><body>
 <div id="stage">
-<section data-n="1" id="cover" class="slide-x dark" data-transition="fade" style="justify-content:center">
+<section data-n="1" id="cover" class="slide-x dark" data-transition="fade" style="justify-content:center"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
 <p class="eyebrow" style="color:#F29A2E">Estrategia 4 · Tecnología e innovación</p>
 <h1 style="font-size:220px;font-weight:700;line-height:1;margin:0 0 32px;color:#FBFAF7">Biblio<span style="color:#E6007E">Nova</span></h1>
 <p style="font-size:44px;line-height:1.3;margin:0 0 64px;width:1300px;color:#DCE3EC">El ecosistema de innovación de las Bibliotecas Areandina, explicado proyecto por proyecto.</p>
@@ -101,7 +188,7 @@ section.slide-x aside{display:none}
 </div>
 
 </section>
-<section data-n="3" id="wuri" class="slide-x dark" data-transition="fade" style="justify-content:center">
+<section data-n="3" id="wuri" class="slide-x dark" data-transition="fade" style="justify-content:center"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
 <p class="eyebrow" style="color:#F29A2E">Reconocimiento</p>
 <h2 style="font-size:130px;margin-bottom:40px">Nominados en <span style="color:#E6007E">WURI</span></h2>
 <p style="font-size:48px;line-height:1.3;margin:0 0 48px;width:1400px;color:#DCE3EC">BiblioNova fue nominado en WURI (World’s Universities with Real Impact), un reconocimiento a las universidades que generan impacto real.</p>
@@ -441,7 +528,25 @@ section.slide-x aside{display:none}
 </div></div>
 
 </section>
-<section data-n="30" id="estado" class="slide-x p2 compact"data-transition="fade">
+<section data-n="30" id="espacios" class="slide-x p3" data-transition="fade">
+<p class="eyebrow">Estrategia 1 · Infraestructura</p>
+<h2 style="font-size:72px;margin-bottom:24px">Transformación de espacios e innovación</h2>
+<p class="sub" style="font-size:32px;margin-bottom:36px">Espacios interactivos y salas de grabación para generar contenido digital (podcasts y MOOCs), que complementan la infraestructura de alta calidad y el mobiliario actual.</p>
+<div class="esp e1">
+<div class="esp-l"><p class="esp-city" style="color:#A8570A">Pereira</p><h3 class="esp-t">Transformación de la sala interactiva</h3></div>
+<p class="esp-d">Adecuación de la sala interactiva para crear un laboratorio de gamificación, maquetación, prototipado 3D, realidad virtual y generación de contenido digital.</p>
+<div class="esp-r"><p class="esp-k">Requiere</p>
+<div class="chips"><p class="chip">PC de alto rendimiento</p><p class="chip">Impresora 3D</p><p class="chip">Mueble para gafas RV</p><p class="chip">Mesas</p><p class="chip">Puffs</p><p class="chip">Red</p><p class="chip">Energía</p></div></div>
+</div>
+<div class="esp e2" style="margin-top:20px">
+<div class="esp-l"><p class="esp-city" style="color:#C4006C">Valledupar</p><h3 class="esp-t">Transformación de la sala de presentaciones</h3></div>
+<p class="esp-d">Adecuación de la sala de presentaciones para crear un laboratorio de gamificación, maquetación, prototipado 3D, realidad virtual y generación de contenido digital.</p>
+<div class="esp-r"><p class="esp-k">Requiere</p>
+<div class="chips"><p class="chip">PC de alto rendimiento</p><p class="chip">Impresora 3D</p><p class="chip">Mueble para gafas RV</p><p class="chip">Mesas</p><p class="chip">Puffs</p><p class="chip">Red</p><p class="chip">Energía</p></div></div>
+</div>
+
+</section>
+<section data-n="31" id="estado" class="slide-x p2 compact"data-transition="fade">
 <p class="eyebrow">Estado del ecosistema</p>
 <h2 style="margin-bottom:48px">¿En qué punto estamos?</h2>
 <div class="cols">
@@ -473,7 +578,7 @@ section.slide-x aside{display:none}
 </div>
 
 </section>
-<section data-n="31" id="equipo" class="slide-x p1">
+<section data-n="32" id="equipo" class="slide-x p1">
 <p class="eyebrow">Liderazgo y gestión</p>
 <h2 style="margin-bottom:24px">Equipo de trabajo</h2>
 <p class="sub">El equipo multidisciplinario detrás de la conceptualización, desarrollo e implementación de BiblioNova.</p>
@@ -487,26 +592,49 @@ section.slide-x aside{display:none}
 <div class="tile"><h3>Miguel Fernando Romero</h3><p>Auxiliar de Biblioteca · Bogotá</p></div>
 </div>
 </section>
-<section data-n="32" id="cierre" class="slide-x dark" data-transition="fade" style="justify-content:center">
+<section data-n="33" id="cierre" class="slide-x dark" data-transition="fade" style="justify-content:center"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
 <p class="eyebrow" style="color:#F29A2E">Gracias</p>
 <h2 style="font-size:150px;margin-bottom:40px">Biblio<span style="color:#E6007E">Nova</span></h2>
 <p style="font-size:44px;line-height:1.3;margin:0 0 56px;width:1400px;color:#DCE3EC">Tecnología, datos y conocimiento al servicio de la comunidad Areandina.</p>
 <p style="font-size:32px;margin:0;color:#B9C3D1">Explora el tablero completo: bibliotecas-areandina.github.io/BIBLIONOVA</p>
 </section>
 </div>
-<div id="bar"><i></i></div><div id="hint">← → para navegar · F pantalla completa</div>
+<button id="back">↩ Volver</button><button id="mbtn">☰ Índice</button>
+<div id="menu"><h4>BiblioNova · Índice</h4><div class="g"></div></div>
+<div id="bar"><i></i></div><div id="hint">← → navegar · clic en un proyecto para ver detalle · M índice · F pantalla completa</div>
 <script>
-const S=[...document.querySelectorAll('section.slide-x')];let i=0;
+const S=[...document.querySelectorAll('section.slide-x')];let i=0;const stack=[];
+const idx=id=>S.findIndex(s=>s.id===id);
 const hash=parseInt(location.hash.slice(1));if(hash>0&&hash<=S.length)i=hash-1;
+const $=q=>document.querySelector(q);
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);S.forEach(s=>s.style.transform='translate(-50%,-50%) scale('+k+')')}
+function count(s){s.querySelectorAll('.stat .n').forEach(n=>{if(!n.dataset.t)n.dataset.t=n.textContent.trim();const t=n.dataset.t,pre=t.startsWith('+')?'+':'',v=parseInt(t.replace(/\D/g,''));
+ const t0=performance.now()+500;n.textContent=pre+'0';(function f(now){const p=Math.min(1,Math.max(0,(now-t0)/1300));const e=1-Math.pow(1-p,3);n.textContent=pre+Math.round(v*e).toLocaleString('es-CO');if(p<1)requestAnimationFrame(f)})(performance.now())})}
 function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('active',j===i));
-document.querySelector('#bar i').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+ $('#bar i').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1));count(S[i]);$('#back').style.display=stack.length?'block':'none'}
+function go(id){const t=idx(id);if(t<0)return;stack.push(i);show(t)}
+function back(){if(stack.length)show(stack.pop())}
+const KEYS={'ApropIA':'apropia','BiblioClick':'biblioclick','Intellectus':'intellectus','Librín':'librin','Gestión BIDIG':'bidig','Autopréstamo':'autoprestamo','Autoarchivo':'autoarchivo','Tablero SROI':'sroi','Tablero Procesos':'procesos','Tablero Adquisiciones':'adquisiciones','Tablero Estadístico':'estadistico','Integración Koha':'koha','Solicitudes Reserva':'reserva','Reserva de Espacios':'reserva','Solicitudes Marketing':'marketing-acred','Solicitudes Acreditación':'marketing-acred','Solicitudes DigitK':'digitk','Solicitudes Formación':'formacion','Colecciones con Sentido':'colecciones','Selecciones con Sentido':'selecciones','CINAR':'cinar','Experiencia al usuario':'p1-resumen','Gestión institucional':'p2-resumen','Academia':'p3-resumen'};
+const keys=Object.keys(KEYS).sort((a,b)=>b.length-a.length);
+document.querySelectorAll('.tile,.row').forEach(el=>{const h=el.querySelector('h3,p');if(!h)return;const t=h.textContent.trim();const k=keys.find(k=>t.startsWith(k));
+ if(k&&el.closest('section').id!==KEYS[k]){el.dataset.go=KEYS[k]}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.stopPropagation();go(g.dataset.go);return}
+ if(e.target.closest('#menu,#mbtn,#back'))return;show(e.clientX<innerWidth/3?i-1:i+1)});
+const m=$('#menu'),mg=m.querySelector('.g');
+S.forEach((s,j)=>{const a=document.createElement('a');const pc=(s.className.match(/\bp[123]\b/)||[''])[0];a.className=pc;
+ a.innerHTML='<b>'+(j+1)+'</b><span>'+((s.querySelector('h1,h2')||{}).textContent||'').replace(/\s+/g,' ').trim()+'</span>';
+ a.onclick=ev=>{ev.stopPropagation();m.classList.remove('open');stack.length=0;show(j)};mg.appendChild(a)});
+$('#mbtn').onclick=e=>{e.stopPropagation();m.classList.toggle('open')};
+$('#back').onclick=e=>{e.stopPropagation();back()};
 addEventListener('resize',fit);
-addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
-else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
-else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);
-else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
-document.addEventListener('click',e=>{show(e.clientX<innerWidth/3?i-1:i+1)});
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(m.classList.contains('open'))m.classList.remove('open');else back();return}
+ if(e.key==='m'||e.key==='M'){m.classList.toggle('open');return}
+ if(m.classList.contains('open'))return;
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
 let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX);
 addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(d<0?i+1:i-1)});
 fit();show(i);
