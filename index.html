@@ -76,6 +76,8 @@ section.dark::before,section.dark::after{color:#B9C3D1}
 .ini{background:#FFFFFF;border-radius:12px;padding:10px 16px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;animation:pop .45s both}
 .ini p{font-size:28px;font-weight:500;margin:0;line-height:1.2;color:#22344D}
 .ini p.new{font-size:24px;flex:none}
+.ibox{display:flex;flex-direction:column;gap:6px}
+.ini p.isub{font-size:24px;font-weight:400;color:#566478;line-height:1.3}
 .pcb>.ini:nth-child(1),.sgc>.ini:nth-child(2){animation-delay:.4s}
 .pcb>.ini:nth-child(2),.sgc>.ini:nth-child(3){animation-delay:.47s}
 .pcb>.ini:nth-child(3),.sgc>.ini:nth-child(4){animation-delay:.54s}
@@ -268,10 +270,7 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 <div class="ini"><p>Tablero Estadístico</p><p class="new">NUEVA</p></div>
 </div>
 <div class="sgc"><p class="sg">Automatizaciones</p>
-<div class="ini"><p>Solicitudes Reserva de Espacios</p></div>
-<div class="ini"><p>Solicitudes Marketing</p></div>
-<div class="ini"><p>Solicitudes Acreditación</p></div>
-<div class="ini"><p>Solicitudes Formación de Usuarios</p><p class="new">NUEVA</p></div>
+<div class="ini ini-big"><div class="ibox"><p>Automatizaciones · NexusScript</p><p class="isub">Reserva de espacios, marketing, acreditación y formación de usuarios, conectados con Google Forms, Sheets y Gmail.</p></div></div>
 </div>
 </div>
 </div>
@@ -332,20 +331,15 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 <div class="row"><p>BiblioClick</p></div>
 <div class="row"><p>Intellectus (8 agentes)</p></div>
 <div class="row"><p>Tablero SROI</p></div>
-<div class="row"><p>Reserva de Espacios</p></div>
+<div class="row"><p>Automatizaciones · NexusScript</p></div>
 <div class="row"><p>Colecciones con Sentido</p></div>
 <div class="row"><p>Selecciones con Sentido</p></div>
 </div>
 <div class="col"><h3>En desarrollo</h3>
 <div class="row"><p>Librín · Chatbot</p></div>
 <div class="row"><p>Tablero Estadístico y Adquisiciones</p></div>
-<div class="row"><p>Solicitudes Formación de Usuarios</p></div>
 <div class="row"><p>CINAR · Investigación</p></div>
 <div class="row"><p>Catalogación IA · Colecciones V2</p></div>
-</div>
-<div class="col"><h3>Por documentar</h3>
-<div class="row"><p>Solicitudes Marketing</p></div>
-<div class="row"><p>Solicitudes Acreditación</p></div>
 </div>
 </div>
 
@@ -445,7 +439,7 @@ function back(){if(stack.length)show(stack.pop())}
 const KEYS={'ApropIA':'apropia','BiblioClick':'biblioclick','Intellectus':'intellectus-agentes','Librín':'librin','Gestión BIDIG':'bidig','Autopréstamo':'autoprestamo','Autoarchivo':'autoarchivo','Tablero SROI':'sroi','Tablero Procesos':'procesos','Tablero Adquisiciones':'adquisiciones','Tablero Estadístico':'estadistico','Integración Koha':'koha','Solicitudes Reserva':'reserva','Reserva de Espacios':'reserva','Solicitudes Marketing':'marketing-acred','Solicitudes Acreditación':'marketing-acred','Solicitudes DigitK':'digitk','Solicitudes Formación':'formacion','Colecciones con Sentido':'colecciones','Selecciones con Sentido':'selecciones','CINAR':'cinar','Experiencia al usuario':'p1-resumen','Gestión institucional':'p2-resumen','Academia':'p3-resumen'};
 const keys=Object.keys(KEYS).sort((a,b)=>b.length-a.length);
 const GEM='https://gemini.google.com/gem/',BIDIG='https://bidig.areandina.edu.co/',GH='https://github.com/BIBLIOTECAS-AREANDINA/',PG='https://bibliotecas-areandina.github.io/';
-const LINKS={'ApropIA':'https://areandina-ea.odilotk.es/clubs/join-experience/6RIEKDRV','BiblioClick':BIDIG+'main-home/inicio-todas-las-facultades-micro-facultades/','Gestión BIDIG':'https://github.com/mlondono72-alt/bidig-sitio-areandina','Librín':PG+'chatbot/','Autoarchivo':PG+'Digitek_sistema_repositorio/','Tablero SROI':'https://lookerstudio.google.com/u/0/reporting/17154eb5-e2f9-4b6d-9787-8df0c6ff7eb1/page/p_h1x8i4u5ld','Reserva de Espacios':BIDIG,'Solicitudes Reserva':BIDIG,'Solicitudes DigitK':GH+'digitk-cargue-repositorio','Colecciones con Sentido':'https://datastudio.google.com/u/0/reporting/45be3372-3bc9-4955-ae98-5285a9eba877?s=h0cUDW_LSyU','Selecciones con Sentido':GH+'Seleciones-con-sentido','CINAR':BIDIG+'main-home/cinar-rework-copy-nueva-version/','Astra Biblio':GEM+'fbe3f62ed376?usp=sharing','MentorMind':GEM+'1u0H_KFckqnXXpQXGtZrUDX60KHdY95QG?usp=sharing','ATLAS':GEM+'a48a02298c58?usp=sharing','Eccar':GEM+'1NFfCQoK-j3EdSDi_TAjbg0IaVpE1wtWe?usp=sharing','LexBot':GEM+'bb2c21657470?usp=sharing','El Piloso':BIDIG+'main-home/asistentes-de-ia/','ProCoach':BIDIG+'main-home/asistentes-de-ia/','Asesor de Git':BIDIG+'main-home/asistentes-de-ia/'};
+const LINKS={'ApropIA':'https://areandina-ea.odilotk.es/clubs/join-experience/6RIEKDRV','BiblioClick':BIDIG+'main-home/inicio-todas-las-facultades-micro-facultades/','Gestión BIDIG':'https://github.com/mlondono72-alt/bidig-sitio-areandina','Librín':PG+'chatbot/','Autoarchivo':PG+'Digitek_sistema_repositorio/','Tablero SROI':'https://lookerstudio.google.com/u/0/reporting/17154eb5-e2f9-4b6d-9787-8df0c6ff7eb1/page/p_h1x8i4u5ld','Automatizaciones':'https://github.com/nexusscript-core','Reserva de Espacios':BIDIG,'Solicitudes Reserva':BIDIG,'Solicitudes DigitK':GH+'digitk-cargue-repositorio','Colecciones con Sentido':'https://datastudio.google.com/u/0/reporting/45be3372-3bc9-4955-ae98-5285a9eba877?s=h0cUDW_LSyU','Selecciones con Sentido':GH+'Seleciones-con-sentido','CINAR':BIDIG+'main-home/cinar-rework-copy-nueva-version/','Astra Biblio':GEM+'fbe3f62ed376?usp=sharing','MentorMind':GEM+'1u0H_KFckqnXXpQXGtZrUDX60KHdY95QG?usp=sharing','ATLAS':GEM+'a48a02298c58?usp=sharing','Eccar':GEM+'1NFfCQoK-j3EdSDi_TAjbg0IaVpE1wtWe?usp=sharing','LexBot':GEM+'bb2c21657470?usp=sharing','El Piloso':BIDIG+'main-home/asistentes-de-ia/','ProCoach':BIDIG+'main-home/asistentes-de-ia/','Asesor de Git':BIDIG+'main-home/asistentes-de-ia/'};
 const lkeys=Object.keys(LINKS).sort((a,b)=>b.length-a.length);
 document.querySelectorAll('.tile,.row,.ini').forEach(el=>{if(el.dataset.href)return;const h=el.querySelector('h3')||el.querySelector('p');if(!h)return;const t=h.textContent.trim();const k=keys.find(k=>t.startsWith(k));
  if(k&&idx(KEYS[k])>=0&&el.closest('section').id!==KEYS[k]){el.dataset.go=KEYS[k];return}
