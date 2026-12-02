@@ -59,6 +59,10 @@ section.dark::before,section.dark::after{color:#B9C3D1}
 .flowtitle{font-size:34px;font-weight:700;margin:0 0 6px;color:#22344D}
 .flowdesc{font-size:26px;margin:0 0 14px;color:#566478;line-height:1.3}
 .bars{display:flex;flex-direction:row;gap:0;height:16px;margin-bottom:56px}
+.agt .tile{padding:22px 24px;gap:8px}
+.agt .tile h3{font-size:30px;line-height:1.15}
+.agt .tile p{font-size:24px;line-height:1.3}
+.agt .tile .tag{font-size:22px;font-weight:700;color:#3F7A0A;text-transform:uppercase;letter-spacing:1px}
 .esp{background:#FFFFFF;border:2px solid #E3DFD5;border-radius:20px;padding:24px 32px;display:flex;flex-direction:row;gap:36px;align-items:center}
 .esp-l{width:430px;display:flex;flex-direction:column;gap:8px}
 .esp-city{font-size:44px;font-weight:700;margin:0;line-height:1.05}
@@ -88,6 +92,7 @@ h1,h2{animation:rise .6s .1s both}
 .tiles .tile:nth-child(5),.tiles3 .tile:nth-child(5){animation-delay:.52s}
 .tiles .tile:nth-child(6){animation-delay:.6s}
 .tiles .tile:nth-child(7){animation-delay:.68s}
+.tiles .tile:nth-child(8){animation-delay:.76s}
 .col h3{animation:rise .5s .2s both}
 .col .row{animation:rise .5s both}
 .col .row:nth-child(2){animation-delay:.3s}
@@ -246,23 +251,26 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 <p class="eyebrow">Pilar 1 · Portales y descubrimiento</p>
 <div class="head"><h2>Intellectus</h2><p class="pill st-op">En operación</p></div>
 <div class="body">
-<div class="lead"><p class="k">En palabras simples</p><p class="big">Un equipo de asistentes de inteligencia artificial entrenados con la metodología Areandina. Acompañan la búsqueda, la citación, la investigación, la ciencia abierta y la consulta jurídica, las 24 horas.</p></div>
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Ocho asistentes de inteligencia artificial dentro de Google Gemini. Cada uno está entrenado para una necesidad académica concreta: tú eliges el agente y conversas con él.</p></div>
 <div class="side">
-<div class="card"><h3>5 agentes</h3><p>Cada uno es experto en un tema distinto.</p></div>
-<div class="card"><h3>Disponibles 24/7</h3><p>Ayuda en cualquier momento, sin esperar turnos.</p></div>
-<div class="card"><h3>Metodología Areandina</h3><p>Respuestas alineadas con la forma de trabajo de la institución.</p></div>
+<div class="card"><h3>8 agentes</h3><p>Investigación, citación, ciencia abierta, derecho, matemáticas, deporte y programación.</p></div>
+<div class="card"><h3>Viven en Google Gemini</h3><p>Se abren con tu cuenta de Google.</p></div>
+<div class="card"><h3>Con criterio propio</h3><p>Dan contexto y te enseñan a verificar, no reemplazan tu trabajo.</p></div>
 </div></div>
 
 </section>
 <section data-n="9" id="intellectus-agentes" class="slide-x p1">
-<p class="eyebrow">Intellectus · Suite de agentes de IA</p>
-<h2 style="margin-bottom:48px">Cinco asistentes, cinco ayudas</h2>
-<div class="tiles3" style="grid-template-columns:1fr 1fr 1fr;gap:24px">
-<div class="tile"><h3>Astra_Biblio</h3><p>Guía para buscar información científica y citar en APA, Vancouver, IEEE e ICONTEC.</p></div>
-<div class="tile"><h3>MentorMind</h3><p>Mentor que acompaña la formulación de proyectos, tesis y artículos.</p></div>
-<div class="tile"><h3>LexBot Constitucional</h3><p>Explica con claridad la Constitución y las acciones constitucionales de Colombia.</p></div>
-<div class="tile"><h3>Asesor de Ciencia Abierta</h3><p>Orienta sobre la estrategia de ciencia abierta de Areandina.</p></div>
-<div class="tile"><h3>ATLAS</h3><p>Ayuda a publicar en acceso abierto sin pagar APC, según los acuerdos del Consorcio Colombia.</p></div>
+<p class="eyebrow">Intellectus · Suite de agentes de IA en Google Gemini</p>
+<h2 style="font-size:72px;margin-bottom:32px">Ocho asistentes, ocho ayudas</h2>
+<div class="tiles agt">
+<div class="tile"><p class="tag">Búsqueda y citación</p><h3>Astra Biblio</h3><p>Te enseña a armar ecuaciones de búsqueda y a citar en APA 7, Vancouver, IEEE e ICONTEC.</p></div>
+<div class="tile"><p class="tag">Investigación</p><h3>MentorMind</h3><p>Mentor que te guía de la pregunta al diseño metodológico de tu proyecto.</p></div>
+<div class="tile"><p class="tag">Acceso abierto</p><h3>ATLAS</h3><p>Te dice si tu revista está cubierta por el Consorcio Colombia y cómo publicar sin pagar el APC.</p></div>
+<div class="tile"><p class="tag">Ciencia abierta</p><h3>Eccar</h3><p>Asesor de la Estrategia de Ciencia Abierta de Areandina (ECAAR).</p></div>
+<div class="tile"><p class="tag">Derecho constitucional</p><h3>LexBot Constitucional</h3><p>Apoya la comprensión del Derecho Constitucional colombiano. No es asesoría jurídica.</p></div>
+<div class="tile"><p class="tag">Matemáticas</p><h3>El Piloso</h3><p>Resuelve paso a paso con el método de Pólya y te da pistas, no solo respuestas.</p></div>
+<div class="tile"><p class="tag">Entrenamiento deportivo</p><h3>ProCoach Fútbol</h3><p>Planificación táctica y metodología del entrenamiento de fútbol de adultos.</p></div>
+<div class="tile"><p class="tag">Programación</p><h3>Asesor de Git</h3><p>Aprende Git paso a paso con una ruta de 6 niveles y retos prácticos.</p></div>
 </div>
 
 </section>
@@ -546,14 +554,14 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 </div>
 
 </section>
-<section data-n="31" id="estado" class="slide-x p2 compact"data-transition="fade">
+<section data-n="31" id="estado" class="slide-x p2 compact" data-transition="fade">
 <p class="eyebrow">Estado del ecosistema</p>
 <h2 style="margin-bottom:48px">¿En qué punto estamos?</h2>
 <div class="cols">
 <div class="col"><h3>En operación</h3>
 <div class="row"><p>ApropIA</p></div>
 <div class="row"><p>BiblioClick</p></div>
-<div class="row"><p>Intellectus (5 agentes)</p></div>
+<div class="row"><p>Intellectus (8 agentes)</p></div>
 <div class="row"><p>Gestión BIDIG</p></div>
 <div class="row"><p>Tablero SROI</p></div>
 <div class="row"><p>Reserva de Espacios</p></div>
