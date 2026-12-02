@@ -59,6 +59,31 @@ section.dark::before,section.dark::after{color:#B9C3D1}
 .flowtitle{font-size:34px;font-weight:700;margin:0 0 6px;color:#22344D}
 .flowdesc{font-size:26px;margin:0 0 14px;color:#566478;line-height:1.3}
 .bars{display:flex;flex-direction:row;gap:0;height:16px;margin-bottom:56px}
+.pcols{display:flex;flex-direction:row;gap:24px;align-items:stretch}
+.pc{width:430px;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--t);animation:rise .6s .2s both}
+.pc.pc2{width:756px}
+.pc.p1{--c:#7AB62E;--t:#EEF5E2}
+.pc.p2{--c:#E6007E;--t:#FCE4F1}
+.pc.p3{--c:#F29A2E;--t:#FDF0DC}
+.pch{background:var(--c);padding:14px 22px;display:flex;flex-direction:column;gap:4px}
+.pc.p1 .pch,.pc.p3 .pch{color:#22344D}
+.pc.p2 .pch{color:#FBFAF7}
+.pt{font-size:30px;font-weight:700;margin:0;line-height:1.15}
+.pg{font-size:24px;margin:0;line-height:1.2}
+.pcb{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sgc{flex:1;display:flex;flex-direction:column;gap:8px}
+.sg{font-size:24px;font-weight:700;color:#C4006C;margin:0 0 2px;text-transform:uppercase;letter-spacing:1px}
+.ini{background:#FFFFFF;border-radius:12px;padding:10px 16px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;animation:pop .45s both}
+.ini p{font-size:28px;font-weight:500;margin:0;line-height:1.2;color:#22344D}
+.ini p.new{font-size:24px;flex:none}
+.pcb>.ini:nth-child(1),.sgc>.ini:nth-child(2){animation-delay:.4s}
+.pcb>.ini:nth-child(2),.sgc>.ini:nth-child(3){animation-delay:.47s}
+.pcb>.ini:nth-child(3),.sgc>.ini:nth-child(4){animation-delay:.54s}
+.pcb>.ini:nth-child(4),.sgc>.ini:nth-child(5){animation-delay:.61s}
+.pcb>.ini:nth-child(5),.sgc>.ini:nth-child(6){animation-delay:.68s}
+.pcb>.ini:nth-child(6){animation-delay:.75s}
+.pcb>.ini:nth-child(7){animation-delay:.82s}
+.legend{font-size:24px;color:#566478;margin:20px 0 0}
 .agt .tile{padding:22px 24px;gap:8px}
 .agt .tile h3{font-size:30px;line-height:1.15}
 .agt .tile p{font-size:24px;line-height:1.3}
@@ -140,11 +165,11 @@ section.slide-x *{animation-fill-mode:backwards!important}
 .b3{width:400px;height:400px;background:#F29A2E;right:-80px;bottom:80px;animation-delay:-9s!important}
 section.dark>*:not(.blob){position:relative;z-index:1}
 .card,.tile,.row,.esp,.step,.chip,.stat{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease}
-.card:hover,.tile:hover,.row:hover,.esp:hover,.step:hover{transform:translateY(-6px);box-shadow:0 16px 34px #22344D26;border-color:var(--c,#E6007E)}
+.card:hover,.tile:hover,.row:hover,.ini:hover,.esp:hover,.step:hover{transform:translateY(-6px);box-shadow:0 16px 34px #22344D26;border-color:var(--c,#E6007E)}
 .chip:hover{background:#F29A2E;transform:scale(1.1)}
 .stat:hover{transform:translateY(-6px)}
 [data-go]{cursor:pointer}
-.tile[data-go]:hover::after,.row[data-go]:hover::after{content:"Ver detalle →";font-size:24px;font-weight:700;color:var(--d,#C4006C)}
+.tile[data-go]:hover::after,.row[data-go]:hover::after,.ini[data-go]:hover::after{content:"Ver detalle →";font-size:24px;font-weight:700;color:var(--d,#C4006C)}
 #mbtn,#back{position:fixed;top:14px;z-index:20;border:0;border-radius:24px;padding:10px 20px;font:700 16px 'DM Sans',sans-serif;cursor:pointer;background:#22344Dcc;color:#fff;backdrop-filter:blur(6px)}
 #mbtn{right:14px}#back{left:14px;display:none;background:#E6007Ecc}
 #mbtn:hover,#back:hover{background:#E6007E}
@@ -209,19 +234,52 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 <div class="tile p3" style="border-top:12px solid #F29A2E;min-height:520px"><p class="eyebrow" style="margin:0">Pilar 3</p><h3 style="font-size:44px">Academia</h3><p style="font-size:30px">Conocimiento que inspira, comunidades que transforman: colecciones con sentido y acompañamiento a la investigación.</p></div>
 </div>
 </section>
-<section data-n="5" id="p1-resumen" class="slide-x p1" data-transition="fade">
-<p class="eyebrow">Pilar 1</p>
-<h2>Experiencia al usuario</h2>
-<p class="sub" style="margin-top:16px">Personas, conocimiento y soluciones a un clic. Siete iniciativas:</p>
-<div class="tiles">
-<div class="tile"><h3>ApropIA</h3><p>Curso para aprender a usar la IA</p></div>
-<div class="tile"><h3>BiblioClick</h3><p>Portal de recursos y buscador</p></div>
-<div class="tile"><h3>Intellectus</h3><p>Suite de agentes de IA</p></div>
-<div class="tile"><h3>Librín</h3><p>Por definir</p></div>
-<div class="tile"><h3>Gestión BIDIG</h3><p>Cuidado del portal</p><p class="new" style="align-self:flex-start">NUEVA</p></div>
-<div class="tile"><h3>Autopréstamo</h3><p>Préstamo sin intermediarios</p><p class="new" style="align-self:flex-start">NUEVA</p></div>
-<div class="tile"><h3>Autoarchivo DigitK</h3><p>Entrega fácil al repositorio</p><p class="new" style="align-self:flex-start">NUEVA</p></div>
+<section data-n="5" class="slide-x" id="iniciativas" data-transition="fade">
+<p class="eyebrow" style="color:#C4006C">Todas las iniciativas</p>
+<h2 style="font-size:64px;margin-bottom:28px">El ecosistema BiblioNova en una vista</h2>
+<div class="pcols">
+<div class="pc p1">
+<div class="pch"><p class="pt">Pilar 1 · Experiencia al usuario</p><p class="pg">Personas, conocimiento y soluciones a un clic</p></div>
+<div class="pcb">
+<div class="ini"><p>ApropIA</p></div>
+<div class="ini"><p>BiblioClick</p></div>
+<div class="ini"><p>Intellectus</p></div>
+<div class="ini"><p>Librín</p></div>
+<div class="ini"><p>Gestión BIDIG</p><p class="new">NUEVA</p></div>
+<div class="ini"><p>Autopréstamo</p><p class="new">NUEVA</p></div>
+<div class="ini"><p>Autoarchivo DigitK</p><p class="new">NUEVA</p></div>
 </div>
+</div>
+<div class="pc p2 pc2">
+<div class="pch"><p class="pt">Pilar 2 · Gestión institucional</p><p class="pg">Datos y procesos que impulsan el impacto</p></div>
+<div class="pcb" style="flex-direction:row;gap:14px">
+<div class="sgc"><p class="sg">Estadístico</p>
+<div class="ini"><p>Tablero SROI</p></div>
+<div class="ini"><p>Tablero Procesos Técnicos</p></div>
+<div class="ini"><p>Tablero Adquisiciones</p><p class="new">NUEVA</p></div>
+<div class="ini"><p>Tablero Estadístico</p><p class="new">NUEVA</p></div>
+<div class="ini"><p>Integración Koha</p><p class="new">NUEVA</p></div>
+</div>
+<div class="sgc"><p class="sg">Automatizaciones</p>
+<div class="ini"><p>Solicitudes Reserva de Espacios</p></div>
+<div class="ini"><p>Solicitudes Marketing</p></div>
+<div class="ini"><p>Solicitudes Acreditación</p></div>
+<div class="ini"><p>Solicitudes DigitK</p><p class="new">NUEVA</p></div>
+<div class="ini"><p>Solicitudes Formación de Usuarios</p><p class="new">NUEVA</p></div>
+</div>
+</div>
+</div>
+<div class="pc p3">
+<div class="pch"><p class="pt">Pilar 3 · Academia</p><p class="pg">Conocimiento que inspira, comunidades que transforman</p></div>
+<div class="pcb">
+<div class="ini"><p>Colecciones con Sentido</p></div>
+<div class="ini"><p>Selecciones con Sentido</p></div>
+<div class="ini"><p>CINAR Investigación</p><p class="new">NUEVA</p></div>
+</div>
+</div>
+</div>
+<p class="legend">NUEVA = nuevas iniciativas propuestas</p>
+
 </section>
 <section data-n="6" id="intellectus-agentes" class="slide-x p1">
 <p class="eyebrow">Intellectus · Suite de agentes de IA en Google Gemini</p>
@@ -238,56 +296,27 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 </div>
 
 </section>
-<section data-n="7" id="p2-resumen" class="slide-x p2" data-transition="fade">
-<p class="eyebrow">Pilar 2</p>
-<h2>Gestión institucional</h2>
-<p class="sub" style="margin-top:16px">Datos y procesos que impulsan el impacto. Diez iniciativas en dos frentes:</p>
-<div class="cols">
-<div class="col"><h3>Estadístico</h3>
-<div class="row"><p>Tablero SROI</p></div>
-<div class="row"><p>Tablero Procesos Técnicos</p></div>
-<div class="row"><p>Tablero Adquisiciones</p><p class="new">NUEVA</p></div>
-<div class="row"><p>Tablero Estadístico</p><p class="new">NUEVA</p></div>
-<div class="row"><p>Integración Koha</p><p class="new">NUEVA</p></div>
-</div>
-<div class="col"><h3>Automatizaciones</h3>
-<div class="row"><p>Solicitudes Reserva de Espacios</p></div>
-<div class="row"><p>Solicitudes Marketing</p></div>
-<div class="row"><p>Solicitudes Acreditación</p></div>
-<div class="row"><p>Solicitudes DigitK</p><p class="new">NUEVA</p></div>
-<div class="row"><p>Solicitudes Formación de Usuarios</p><p class="new">NUEVA</p></div>
-</div>
-</div>
-</section>
-<section data-n="8" id="p3-resumen" class="slide-x p3" data-transition="fade">
-<p class="eyebrow">Pilar 3</p>
-<h2>Academia</h2>
-<p class="sub" style="margin-top:16px">Conocimiento que inspira, comunidades que transforman. Tres iniciativas:</p>
-<div class="tiles3">
-<div class="tile" style="min-height:340px"><h3 style="font-size:40px">Colecciones con Sentido</h3><p>Catálogo interactivo del acervo físico y digital.</p></div>
-<div class="tile" style="min-height:340px"><h3 style="font-size:40px">Selecciones con Sentido</h3><p>Por definir: aún se precisa su alcance.</p></div>
-<div class="tile" style="min-height:340px"><h3 style="font-size:40px">CINAR Investigación</h3><p>Acompañamiento al ciclo de investigación.</p><p class="new" style="align-self:flex-start">NUEVA</p></div>
-</div>
-</section>
-<section data-n="9" id="espacios" class="slide-x p3" data-transition="fade">
+<section data-n="7" id="espacios" class="slide-x p3" data-transition="fade">
 <p class="eyebrow">Estrategia 1 · Infraestructura</p>
 <h2 style="font-size:72px;margin-bottom:24px">Transformación de espacios e innovación</h2>
 <p class="sub" style="font-size:32px;margin-bottom:36px">Espacios interactivos y salas de grabación para generar contenido digital (podcasts y MOOCs), que complementan la infraestructura de alta calidad y el mobiliario actual.</p>
 <div class="esp e1">
-<div class="esp-l"><p class="esp-city" style="color:#A8570A">Pereira</p><h3 class="esp-t">Transformación de la sala interactiva</h3></div>
-<p class="esp-d">Adecuación de la sala interactiva para crear un laboratorio de gamificación, maquetación, prototipado 3D, realidad virtual y generación de contenido digital.</p>
+<div class="esp-l"><p class="esp-city" style="color:#A8570A">Cobertura nacional</p><h3 class="esp-t" style="font-size:40px">Una sala para cada biblioteca</h3></div>
+<p class="esp-d">Adecuación de una sala en cada biblioteca para crear un laboratorio de innovación y generación de contenido digital.</p>
 <div class="esp-r"><p class="esp-k">Requiere</p>
 <div class="chips"><p class="chip">PC de alto rendimiento</p><p class="chip">Impresora 3D</p><p class="chip">Mueble para gafas RV</p><p class="chip">Mesas</p><p class="chip">Puffs</p><p class="chip">Red</p><p class="chip">Energía</p></div></div>
 </div>
-<div class="esp e2" style="margin-top:20px">
-<div class="esp-l"><p class="esp-city" style="color:#C4006C">Valledupar</p><h3 class="esp-t">Transformación de la sala de presentaciones</h3></div>
-<p class="esp-d">Adecuación de la sala de presentaciones para crear un laboratorio de gamificación, maquetación, prototipado 3D, realidad virtual y generación de contenido digital.</p>
-<div class="esp-r"><p class="esp-k">Requiere</p>
-<div class="chips"><p class="chip">PC de alto rendimiento</p><p class="chip">Impresora 3D</p><p class="chip">Mueble para gafas RV</p><p class="chip">Mesas</p><p class="chip">Puffs</p><p class="chip">Red</p><p class="chip">Energía</p></div></div>
+<p class="k" style="margin:36px 0 16px">¿Qué se hace en el laboratorio?</p>
+<div class="tiles" style="grid-template-columns:repeat(5,1fr)">
+<div class="tile"><h3 style="font-size:32px">Gamificación</h3></div>
+<div class="tile"><h3 style="font-size:32px">Maquetación</h3></div>
+<div class="tile"><h3 style="font-size:32px">Prototipado 3D</h3></div>
+<div class="tile"><h3 style="font-size:32px">Realidad virtual</h3></div>
+<div class="tile"><h3 style="font-size:32px">Contenido digital</h3></div>
 </div>
 
 </section>
-<section data-n="10" id="estado" class="slide-x p2 compact" data-transition="fade">
+<section data-n="8" id="estado" class="slide-x p2 compact" data-transition="fade">
 <p class="eyebrow">Estado del ecosistema</p>
 <h2 style="margin-bottom:48px">¿En qué punto estamos?</h2>
 <div class="cols">
@@ -319,7 +348,7 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 </div>
 
 </section>
-<section data-n="11" id="equipo" class="slide-x p1">
+<section data-n="9" id="equipo" class="slide-x p1">
 <p class="eyebrow">Liderazgo y gestión</p>
 <h2 style="margin-bottom:24px">Equipo de trabajo</h2>
 <p class="sub">El equipo multidisciplinario detrás de la conceptualización, desarrollo e implementación de BiblioNova.</p>
@@ -333,7 +362,7 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 <div class="tile"><h3>Miguel Fernando Romero</h3><p>Auxiliar de Biblioteca · Bogotá</p></div>
 </div>
 </section>
-<section data-n="12" id="cierre" class="slide-x dark" data-transition="fade" style="justify-content:center"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+<section data-n="10" id="cierre" class="slide-x dark" data-transition="fade" style="justify-content:center"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
 <p class="eyebrow" style="color:#F29A2E">Gracias</p>
 <h2 style="font-size:150px;margin-bottom:40px">Biblio<span style="color:#E6007E">Nova</span></h2>
 <p style="font-size:44px;line-height:1.3;margin:0 0 56px;width:1400px;color:#DCE3EC">Tecnología, datos y conocimiento al servicio de la comunidad Areandina.</p>
@@ -357,7 +386,7 @@ function go(id){const t=idx(id);if(t<0)return;stack.push(i);show(t)}
 function back(){if(stack.length)show(stack.pop())}
 const KEYS={'ApropIA':'apropia','BiblioClick':'biblioclick','Intellectus':'intellectus-agentes','Librín':'librin','Gestión BIDIG':'bidig','Autopréstamo':'autoprestamo','Autoarchivo':'autoarchivo','Tablero SROI':'sroi','Tablero Procesos':'procesos','Tablero Adquisiciones':'adquisiciones','Tablero Estadístico':'estadistico','Integración Koha':'koha','Solicitudes Reserva':'reserva','Reserva de Espacios':'reserva','Solicitudes Marketing':'marketing-acred','Solicitudes Acreditación':'marketing-acred','Solicitudes DigitK':'digitk','Solicitudes Formación':'formacion','Colecciones con Sentido':'colecciones','Selecciones con Sentido':'selecciones','CINAR':'cinar','Experiencia al usuario':'p1-resumen','Gestión institucional':'p2-resumen','Academia':'p3-resumen'};
 const keys=Object.keys(KEYS).sort((a,b)=>b.length-a.length);
-document.querySelectorAll('.tile,.row').forEach(el=>{const h=el.querySelector('h3,p');if(!h)return;const t=h.textContent.trim();const k=keys.find(k=>t.startsWith(k));
+document.querySelectorAll('.tile,.row,.ini').forEach(el=>{const h=el.querySelector('h3,p');if(!h)return;const t=h.textContent.trim();const k=keys.find(k=>t.startsWith(k));
  if(k&&idx(KEYS[k])>=0&&el.closest('section').id!==KEYS[k]){el.dataset.go=KEYS[k]}});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.stopPropagation();go(g.dataset.go);return}
  if(e.target.closest('#menu,#mbtn,#back'))return;show(e.clientX<innerWidth/3?i-1:i+1)});
