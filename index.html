@@ -84,6 +84,15 @@ section.dark::before,section.dark::after{color:#B9C3D1}
 .pcb>.ini:nth-child(6){animation-delay:.75s}
 .pcb>.ini:nth-child(7){animation-delay:.82s}
 .legend{font-size:24px;color:#566478;margin:20px 0 0}
+.dgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+.dc{background:#FFFFFF;border:2px solid #E3DFD5;border-top:10px solid var(--c);border-radius:20px;padding:26px 32px;display:flex;flex-direction:column;gap:12px;animation:rise .6s both}
+.dc:nth-child(1){animation-delay:.3s}
+.dc:nth-child(2){animation-delay:.45s}
+.dc:nth-child(3){animation-delay:.6s}
+.dc h3{font-size:38px;font-weight:700;line-height:1.1;margin:0;color:var(--d)}
+.dc p{font-size:28px;line-height:1.35;margin:0;color:#22344D}
+.dc .dk{font-size:22px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#566478;margin:6px 0 0}
+.need{background:var(--t);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .agt .tile{padding:22px 24px;gap:8px}
 .agt .tile h3{font-size:30px;line-height:1.15}
 .agt .tile p{font-size:24px;line-height:1.3}
@@ -164,8 +173,8 @@ section.slide-x *{animation-fill-mode:backwards!important}
 .b2{width:460px;height:460px;background:#7AB62E;right:380px;bottom:-220px;animation-delay:-5s!important}
 .b3{width:400px;height:400px;background:#F29A2E;right:-80px;bottom:80px;animation-delay:-9s!important}
 section.dark>*:not(.blob){position:relative;z-index:1}
-.card,.tile,.row,.esp,.step,.chip,.stat{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease}
-.card:hover,.tile:hover,.row:hover,.ini:hover,.esp:hover,.step:hover{transform:translateY(-6px);box-shadow:0 16px 34px #22344D26;border-color:var(--c,#E6007E)}
+.card,.dc,.tile,.row,.esp,.step,.chip,.stat{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease}
+.card:hover,.dc:hover,.tile:hover,.row:hover,.ini:hover,.esp:hover,.step:hover{transform:translateY(-6px);box-shadow:0 16px 34px #22344D26;border-color:var(--c,#E6007E)}
 .chip:hover{background:#F29A2E;transform:scale(1.1)}
 .stat:hover{transform:translateY(-6px)}
 [data-go]{cursor:pointer}
@@ -348,7 +357,47 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 </div>
 
 </section>
-<section data-n="9" id="equipo" class="slide-x p1">
+<section data-n="9" id="herramientas" class="slide-x p2" data-transition="fade">
+<p class="eyebrow">Herramientas</p>
+<h2 style="font-size:72px;margin-bottom:24px">Con qué construimos BiblioNova</h2>
+<p class="sub" style="font-size:32px;margin-bottom:36px">Recursos tecnológicos que ya tiene la institución, combinados para automatizar, analizar datos y apoyarnos en inteligencia artificial.</p>
+<div class="tiles agt">
+<div class="tile"><p class="tag">Automatización</p><h3>Google Apps Script</h3><p>Conecta Google Forms, Sheets y Gmail para automatizar solicitudes y avisos.</p></div>
+<div class="tile"><p class="tag">Automatización</p><h3>Power Automate</h3><p>Flujos automáticos que reducen tareas repetitivas.</p></div>
+<div class="tile"><p class="tag">Tableros</p><h3>Data Studio</h3><p>Tableros e informes para visualizar los datos de la biblioteca.</p></div>
+<div class="tile"><p class="tag">Desarrollo</p><h3>Visual Studio</h3><p>Entorno para programar y mantener las herramientas propias.</p></div>
+<div class="tile"><p class="tag">Inteligencia artificial</p><h3>Gemini</h3><p>Asistente de IA donde viven los agentes de Intellectus.</p></div>
+<div class="tile"><p class="tag">Inteligencia artificial</p><h3>Claude</h3><p>Asistente de IA de apoyo al desarrollo y la creación de contenido.</p></div>
+<div class="tile"><p class="tag">Inteligencia artificial</p><h3>ChatGPT</h3><p>Asistente de IA de apoyo al desarrollo y la creación de contenido.</p></div>
+</div>
+
+</section>
+<section data-n="10" class="slide-x" id="dificultades" data-transition="fade">
+<p class="eyebrow" style="color:#C4006C">Dificultades</p>
+<h2 style="font-size:72px;margin-bottom:40px">Lo que nos limita y lo que necesitamos</h2>
+<div class="dgrid">
+<div class="dc" style="--c:#7AB62E;--d:#3F7A0A;--t:#EEF5E2">
+<h3>Librín</h3>
+<p class="dk">Limitación</p>
+<p>No contamos con un servidor.</p>
+<div class="need"><p class="dk">Lo que necesitamos</p><p>Un servidor para montar Librín y su fuente de información.</p></div>
+</div>
+<div class="dc" style="--c:#7AB62E;--d:#3F7A0A;--t:#EEF5E2">
+<h3>ApropIA</h3>
+<p class="dk">Limitación</p>
+<p>Es un servicio alojado en una herramienta de un tercero. Aún no genera un listado de cuándo se registró cada usuario, y la estructura y el diseño son limitados.</p>
+<div class="need"><p class="dk">Lo que necesitamos</p><p>Una herramienta propia, para tener mayor control y diseño.</p></div>
+</div>
+<div class="dc" style="--c:#F29A2E;--d:#A8570A;--t:#FDF0DC">
+<h3>Selecciones y Colecciones con Sentido</h3>
+<p class="dk">Limitación</p>
+<p>Las herramientas utilizadas se saturan por la cantidad de información suministrada en poco tiempo.</p>
+<div class="need"><p class="dk">Lo que necesitamos</p><p>Una herramienta sin limitaciones de carga de información.</p></div>
+</div>
+</div>
+
+</section>
+<section data-n="11" id="equipo" class="slide-x p1">
 <p class="eyebrow">Liderazgo y gestión</p>
 <h2 style="margin-bottom:24px">Equipo de trabajo</h2>
 <p class="sub">El equipo multidisciplinario detrás de la conceptualización, desarrollo e implementación de BiblioNova.</p>
@@ -362,7 +411,7 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 <div class="tile"><h3>Miguel Fernando Romero</h3><p>Auxiliar de Biblioteca · Bogotá</p></div>
 </div>
 </section>
-<section data-n="10" id="cierre" class="slide-x dark" data-transition="fade" style="justify-content:center"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+<section data-n="12" id="cierre" class="slide-x dark" data-transition="fade" style="justify-content:center"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
 <p class="eyebrow" style="color:#F29A2E">Gracias</p>
 <h2 style="font-size:150px;margin-bottom:40px">Biblio<span style="color:#E6007E">Nova</span></h2>
 <p style="font-size:44px;line-height:1.3;margin:0 0 56px;width:1400px;color:#DCE3EC">Tecnología, datos y conocimiento al servicio de la comunidad Areandina.</p>
