@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BiblioNova – Ecosistema de Innovación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#22344D;--soft:#566478;--paper:#FBFAF7;--line:#E3DFD5;--mag:#E6007E;--grn:#7AB62E;--org:#F29A2E}
+body{font-family:'DM Sans',Arial,sans-serif}
+section{padding:128px 128px 160px;background:#FBFAF7;color:#22344D;display:flex;flex-direction:column;counter-increment:page;font-family:'DM Sans',Arial,sans-serif}
+section::after{content:counter(page);position:absolute;right:128px;bottom:64px;font-size:24px;color:#566478}
+section::before{content:"BiblioNova · Bibliotecas Areandina";position:absolute;left:128px;bottom:64px;font-size:24px;color:#566478}
+section.p1{--c:#7AB62E;--d:#3F7A0A;--t:#EEF5E2}
+section.p2{--c:#E6007E;--d:#C4006C;--t:#FCE4F1}
+section.p3{--c:#F29A2E;--d:#A8570A;--t:#FDF0DC}
+.eyebrow{font-size:28px;font-weight:700;color:var(--d);letter-spacing:2px;text-transform:uppercase;margin:0 0 20px}
+h2{font-size:96px;font-weight:700;line-height:1.05;margin:0;color:#22344D}
+.head{display:flex;flex-direction:row;align-items:center;gap:40px;margin-bottom:56px}
+.compact h2{font-size:72px;margin-bottom:28px!important}
+.compact .col{gap:10px}
+.compact .col h3{font-size:32px;margin:0 0 4px}
+.compact .row{padding:10px 24px}
+.compact .row p{font-size:28px}
+.pill{white-space:nowrap;flex:none;font-size:28px;font-weight:700;padding:10px 28px;border-radius:40px;margin:0}
+.st-op{background:#22344D;color:#FBFAF7}
+.st-dev{background:#F29A2E;color:#22344D}
+.st-doc{background:#E3DFD5;color:#22344D}
+.new{font-size:24px;font-weight:700;background:#E6007E;color:#FBFAF7;padding:4px 16px;border-radius:20px;margin:0}
+.body{display:flex;flex-direction:row;gap:64px;align-items:flex-start}
+.lead{width:820px;display:flex;flex-direction:column}
+.k{font-size:28px;font-weight:700;color:var(--d);margin:0 0 16px}
+.big{font-size:44px;line-height:1.3;margin:0;color:#22344D}
+.side{width:780px;display:flex;flex-direction:column;gap:24px}
+.card{background:#FFFFFF;border:2px solid #E3DFD5;border-radius:20px;padding:28px 36px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:34px;font-weight:700;margin:0;color:var(--d)}
+.card p{font-size:28px;line-height:1.35;margin:0;color:#566478}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:24px}
+.tiles3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+.tile{background:#FFFFFF;border:2px solid #E3DFD5;border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;gap:12px}
+.tile h3{font-size:34px;font-weight:700;margin:0;color:var(--d)}
+.tile p{font-size:28px;line-height:1.3;margin:0;color:#566478}
+.sub{font-size:36px;color:#566478;margin:0 0 48px;line-height:1.3}
+.cols{display:flex;flex-direction:row;gap:48px}
+.col{flex:1;display:flex;flex-direction:column;gap:16px}
+.col h3{font-size:36px;font-weight:700;margin:0 0 8px;color:var(--d)}
+.row{background:#FFFFFF;border:2px solid #E3DFD5;border-radius:16px;padding:18px 28px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
+.row p{font-size:30px;font-weight:500;margin:0;color:#22344D}
+.dark{background:#22344D;color:#FBFAF7}
+section.dark::before,section.dark::after{color:#B9C3D1}
+.dark h2{color:#FBFAF7}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:32px;margin-top:48px}
+.stat{display:flex;flex-direction:column;gap:8px;border-top:6px solid #E6007E;padding-top:20px}
+.stat .n{font-size:120px;font-weight:700;line-height:1;margin:0;color:#22344D}
+.stat .l{font-size:30px;margin:0;color:#566478;line-height:1.25}
+.flow{display:flex;flex-direction:row;align-items:stretch;gap:16px}
+.step{flex:1;background:#FFFFFF;border:2px solid #E3DFD5;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.step h3{font-size:28px;font-weight:700;margin:0;color:#C4006C}
+.step p{font-size:24px;line-height:1.3;margin:0;color:#566478}
+.flowtitle{font-size:34px;font-weight:700;margin:0 0 6px;color:#22344D}
+.flowdesc{font-size:26px;margin:0 0 14px;color:#566478;line-height:1.3}
+.bars{display:flex;flex-direction:row;gap:0;height:16px;margin-bottom:56px}
+
+section.slide-x::after{content:attr(data-n)}
+html,body{margin:0;height:100%;background:#0f1a2b;overflow:hidden}
+#stage{position:fixed;inset:0}
+section.slide-x{position:absolute;left:50%;top:50%;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none;transform-origin:center center}
+section.slide-x.active{display:flex}
+section.slide-x aside{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;height:6px;background:#ffffff22}
+#bar i{display:block;height:100%;background:#E6007E;width:0}
+#hint{position:fixed;right:16px;bottom:14px;color:#ffffff99;font:14px 'DM Sans',sans-serif;z-index:5}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  #stage{position:static}
+  section.slide-x{position:relative;left:0;top:0;display:flex!important;transform:none!important;page-break-after:always;break-after:page}
+  #bar,#hint{display:none}
+}
+</style></head><body>
+<div id="stage">
+<section data-n="1" id="cover" class="slide-x dark" data-transition="fade" style="justify-content:center">
+<p class="eyebrow" style="color:#F29A2E">Estrategia 4 · Tecnología e innovación</p>
+<h1 style="font-size:220px;font-weight:700;line-height:1;margin:0 0 32px;color:#FBFAF7">Biblio<span style="color:#E6007E">Nova</span></h1>
+<p style="font-size:44px;line-height:1.3;margin:0 0 64px;width:1300px;color:#DCE3EC">El ecosistema de innovación de las Bibliotecas Areandina, explicado proyecto por proyecto.</p>
+<div style="display:flex;flex-direction:row;gap:0;width:900px">
+<div style="background:#7AB62E;height:16px;width:300px"></div>
+<div style="background:#E6007E;height:16px;width:300px"></div>
+<div style="background:#F29A2E;height:16px;width:300px"></div>
+</div>
+
+</section>
+<section data-n="2" id="que-es" class="slide-x p2">
+<p class="eyebrow" style="color:#C4006C">¿Qué es BiblioNova?</p>
+<h2>Un ecosistema de innovación para las bibliotecas</h2>
+<p class="big" style="margin-top:40px;width:1500px">Reúne en un solo lugar las iniciativas que usan tecnología, automatización e inteligencia artificial para que los servicios bibliotecarios sean más eficientes, accesibles e innovadores, tanto para los usuarios como para los colaboradores.</p>
+<div class="stats">
+<div class="stat"><p class="n">3</p><p class="l">pilares estratégicos</p></div>
+<div class="stat"><p class="n">30</p><p class="l">iniciativas en el ecosistema</p></div>
+<div class="stat"><p class="n">10</p><p class="l">proyectos en desarrollo</p></div>
+<div class="stat"><p class="n">+2.204</p><p class="l">usuarios inscritos en experiencias de aprendizaje</p></div>
+</div>
+
+</section>
+<section data-n="3" id="wuri" class="slide-x dark" data-transition="fade" style="justify-content:center">
+<p class="eyebrow" style="color:#F29A2E">Reconocimiento</p>
+<h2 style="font-size:130px;margin-bottom:40px">Nominados en <span style="color:#E6007E">WURI</span></h2>
+<p style="font-size:48px;line-height:1.3;margin:0 0 48px;width:1400px;color:#DCE3EC">BiblioNova fue nominado en WURI (World’s Universities with Real Impact), un reconocimiento a las universidades que generan impacto real.</p>
+<p style="font-size:34px;line-height:1.3;margin:0;width:1400px;color:#B9C3D1">Una muestra de que innovar desde la biblioteca, con los recursos que ya tenemos, transforma la experiencia de la comunidad.</p>
+
+</section>
+<section data-n="4" class="slide-x" id="arquitectura">
+<p class="eyebrow" style="color:#C4006C">Arquitectura del ecosistema</p>
+<h2 style="margin-bottom:56px">Tres pilares, un mismo propósito</h2>
+<div class="tiles3">
+<div class="tile p1" style="border-top:12px solid #7AB62E;min-height:520px"><p class="eyebrow" style="margin:0">Pilar 1</p><h3 style="font-size:44px">Experiencia al usuario</h3><p style="font-size:30px">Personas, conocimiento y soluciones a un clic: portales, asistentes de IA, autogestión de servicios y formación.</p></div>
+<div class="tile p2" style="border-top:12px solid #E6007E;min-height:520px"><p class="eyebrow" style="margin:0">Pilar 2</p><h3 style="font-size:44px">Gestión institucional</h3><p style="font-size:30px">Datos y procesos que impulsan el impacto: tableros estadísticos, integración con Koha y automatización de solicitudes.</p></div>
+<div class="tile p3" style="border-top:12px solid #F29A2E;min-height:520px"><p class="eyebrow" style="margin:0">Pilar 3</p><h3 style="font-size:44px">Academia</h3><p style="font-size:30px">Conocimiento que inspira, comunidades que transforman: colecciones con sentido y acompañamiento a la investigación.</p></div>
+</div>
+</section>
+<section data-n="5" id="p1-resumen" class="slide-x p1" data-transition="fade">
+<p class="eyebrow">Pilar 1</p>
+<h2>Experiencia al usuario</h2>
+<p class="sub" style="margin-top:16px">Personas, conocimiento y soluciones a un clic. Siete iniciativas:</p>
+<div class="tiles">
+<div class="tile"><h3>ApropIA</h3><p>Curso para aprender a usar la IA</p></div>
+<div class="tile"><h3>BiblioClick</h3><p>Portal de recursos y buscador</p></div>
+<div class="tile"><h3>Intellectus</h3><p>Suite de agentes de IA</p></div>
+<div class="tile"><h3>Librín</h3><p>Por definir</p></div>
+<div class="tile"><h3>Gestión BIDIG</h3><p>Cuidado del portal</p><p class="new" style="align-self:flex-start">NUEVA</p></div>
+<div class="tile"><h3>Autopréstamo</h3><p>Préstamo sin intermediarios</p><p class="new" style="align-self:flex-start">NUEVA</p></div>
+<div class="tile"><h3>Autoarchivo DigitK</h3><p>Entrega fácil al repositorio</p><p class="new" style="align-self:flex-start">NUEVA</p></div>
+</div>
+</section>
+<section data-n="6" id="apropia" class="slide-x p1">
+<p class="eyebrow">Pilar 1 · Formación y alfabetización</p>
+<div class="head"><h2>ApropIA</h2><p class="pill st-op">En operación</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Un curso para aprender, paso a paso, a usar la inteligencia artificial en el trabajo académico. Es introductorio y práctico: se aprende haciendo.</p></div>
+<div class="side">
+<div class="card"><h3>¿Para quién?</h3><p>Toda la comunidad académica.</p></div>
+<div class="card"><h3>¿Qué ofrece?</h3><p>Apropiación de IA: conceptos básicos y práctica guiada.</p></div>
+<div class="card"><h3>¿Cómo se entra?</h3><p>Con el botón «Unirse al curso» del tablero BiblioNova.</p></div>
+</div></div>
+
+</section>
+<section data-n="7" id="biblioclick" class="slide-x p1">
+<p class="eyebrow">Pilar 1 · Portales y descubrimiento</p>
+<div class="head"><h2>BiblioClick</h2><p class="pill st-op">En operación</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">La puerta de entrada a los recursos de la biblioteca. Escribes unas palabras clave y el buscador te lleva a lo que necesitas, sin perderte entre bases de datos.</p></div>
+<div class="side">
+<div class="card"><h3>Buscador inteligente</h3><p>Encuentra recursos por palabras clave.</p></div>
+<div class="card"><h3>Micrositios por facultad</h3><p>Cada facultad tiene su propio espacio con identidad visual.</p></div>
+<div class="card"><h3>Portal modernizado</h3><p>Renovado para ser más claro y fácil de usar.</p></div>
+</div></div>
+
+</section>
+<section data-n="8" id="intellectus" class="slide-x p1">
+<p class="eyebrow">Pilar 1 · Portales y descubrimiento</p>
+<div class="head"><h2>Intellectus</h2><p class="pill st-op">En operación</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Un equipo de asistentes de inteligencia artificial entrenados con la metodología Areandina. Acompañan la búsqueda, la citación, la investigación, la ciencia abierta y la consulta jurídica, las 24 horas.</p></div>
+<div class="side">
+<div class="card"><h3>5 agentes</h3><p>Cada uno es experto en un tema distinto.</p></div>
+<div class="card"><h3>Disponibles 24/7</h3><p>Ayuda en cualquier momento, sin esperar turnos.</p></div>
+<div class="card"><h3>Metodología Areandina</h3><p>Respuestas alineadas con la forma de trabajo de la institución.</p></div>
+</div></div>
+
+</section>
+<section data-n="9" id="intellectus-agentes" class="slide-x p1">
+<p class="eyebrow">Intellectus · Suite de agentes de IA</p>
+<h2 style="margin-bottom:48px">Cinco asistentes, cinco ayudas</h2>
+<div class="tiles3" style="grid-template-columns:1fr 1fr 1fr;gap:24px">
+<div class="tile"><h3>Astra_Biblio</h3><p>Guía para buscar información científica y citar en APA, Vancouver, IEEE e ICONTEC.</p></div>
+<div class="tile"><h3>MentorMind</h3><p>Mentor que acompaña la formulación de proyectos, tesis y artículos.</p></div>
+<div class="tile"><h3>LexBot Constitucional</h3><p>Explica con claridad la Constitución y las acciones constitucionales de Colombia.</p></div>
+<div class="tile"><h3>Asesor de Ciencia Abierta</h3><p>Orienta sobre la estrategia de ciencia abierta de Areandina.</p></div>
+<div class="tile"><h3>ATLAS</h3><p>Ayuda a publicar en acceso abierto sin pagar APC, según los acuerdos del Consorcio Colombia.</p></div>
+</div>
+
+</section>
+<section data-n="10" id="librin" class="slide-x p1">
+<p class="eyebrow">Pilar 1 · Formación y alfabetización</p>
+<div class="head"><h2>Librín</h2><p class="pill st-doc">Por definir</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Es una iniciativa que ya hace parte del Pilar 1, pero todavía falta ponerla por escrito: qué hace exactamente y a quién va dirigida.</p></div>
+<div class="side">
+<div class="card"><h3>Pendiente</h3><p>Alcance y descripción.</p></div>
+<div class="card"><h3>Pendiente</h3><p>Público objetivo.</p></div>
+<div class="card"><h3>Pendiente</h3><p>Enlace de acceso.</p></div>
+</div></div>
+
+</section>
+<section data-n="11" id="bidig" class="slide-x p1">
+<p class="eyebrow">Pilar 1 · Portales y descubrimiento</p>
+<div class="head"><h2>Gestión BIDIG</h2><p class="new">NUEVA</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">El mantenimiento del portal BIDIG. Es como el cuidado de una casa: ordenar contenidos, revisar que los enlaces funcionen y mejorar lo que no sirve.</p></div>
+<div class="side">
+<div class="card"><h3>Orden y actualización</h3><p>Organiza contenidos y actualiza recursos.</p></div>
+<div class="card"><h3>Enlaces sanos</h3><p>Revisa que los enlaces sigan funcionando.</p></div>
+<div class="card"><h3>Mejora continua</h3><p>Analiza cómo navegan los usuarios para optimizar su experiencia.</p></div>
+</div></div>
+
+</section>
+<section data-n="12" id="autoprestamo" class="slide-x p1">
+<p class="eyebrow">Pilar 1 · Autogestión de servicios</p>
+<div class="head"><h2>Autopréstamo</h2><p class="pill st-dev">En desarrollo</p><p class="new">NUEVA</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Pedir prestado un libro sin hacer fila. El usuario realiza por su cuenta el préstamo y la renovación de los materiales.</p></div>
+<div class="side">
+<div class="card"><h3>Autonomía</h3><p>Préstamo y renovación sin intermediación del personal.</p></div>
+<div class="card"><h3>Menos espera</h3><p>Reduce los tiempos de espera.</p></div>
+<div class="card"><h3>Más acceso</h3><p>Facilita los servicios de circulación.</p></div>
+</div></div>
+
+</section>
+<section data-n="13" id="autoarchivo" class="slide-x p1">
+<p class="eyebrow">Pilar 1 · Autogestión de servicios</p>
+<div class="head"><h2>Autoarchivo DigitK</h2><p class="pill st-dev">En desarrollo</p><p class="new">NUEVA</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Un asistente para subir tus documentos al repositorio institucional DigitK sin enredos: tú entregas el archivo y la herramienta lo organiza y lo envía a revisión.</p></div>
+<div class="side">
+<div class="card"><h3>1. Registrar</h3><p>El usuario sube sus archivos.</p></div>
+<div class="card"><h3>2. Validar y clasificar</h3><p>Se revisa la información básica y se clasifica.</p></div>
+<div class="card"><h3>3. Enviar a revisión</h3><p>Se dirige automáticamente al flujo correspondiente.</p></div>
+</div></div>
+
+</section>
+<section data-n="14" id="p2-resumen" class="slide-x p2" data-transition="fade">
+<p class="eyebrow">Pilar 2</p>
+<h2>Gestión institucional</h2>
+<p class="sub" style="margin-top:16px">Datos y procesos que impulsan el impacto. Diez iniciativas en dos frentes:</p>
+<div class="cols">
+<div class="col"><h3>Estadístico</h3>
+<div class="row"><p>Tablero SROI</p></div>
+<div class="row"><p>Tablero Procesos Técnicos</p></div>
+<div class="row"><p>Tablero Adquisiciones</p><p class="new">NUEVA</p></div>
+<div class="row"><p>Tablero Estadístico</p><p class="new">NUEVA</p></div>
+<div class="row"><p>Integración Koha</p><p class="new">NUEVA</p></div>
+</div>
+<div class="col"><h3>Automatizaciones</h3>
+<div class="row"><p>Solicitudes Reserva de Espacios</p></div>
+<div class="row"><p>Solicitudes Marketing</p></div>
+<div class="row"><p>Solicitudes Acreditación</p></div>
+<div class="row"><p>Solicitudes DigitK</p><p class="new">NUEVA</p></div>
+<div class="row"><p>Solicitudes Formación de Usuarios</p><p class="new">NUEVA</p></div>
+</div>
+</div>
+</section>
+<section data-n="15" id="sroi" class="slide-x p2">
+<p class="eyebrow">Pilar 2 · Estadístico · Tableros e inteligencia de datos</p>
+<div class="head"><h2>Tablero SROI</h2><p class="pill st-op">En operación</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Un tablero que responde una pregunta clave: ¿cuánto valor social devuelve la biblioteca por lo que se invierte en ella? SROI significa retorno social de la inversión.</p></div>
+<div class="side">
+<div class="card"><h3>Mide el impacto</h3><p>Muestra qué cambia gracias a la biblioteca.</p></div>
+<div class="card"><h3>Uso de recursos</h3><p>Analiza cómo se usan los recursos disponibles.</p></div>
+<div class="card"><h3>Decisiones con datos</h3><p>Se consulta con el botón «Ver Tablero».</p></div>
+</div></div>
+
+</section>
+<section data-n="16" id="procesos" class="slide-x p2">
+<p class="eyebrow">Pilar 2 · Estadístico · Tableros e inteligencia de datos</p>
+<div class="head"><h2>Tablero Procesos Técnicos</h2><p class="pill st-doc">Por definir</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Un tablero previsto para los procesos técnicos de la biblioteca. Ya está dentro del Pilar 2, pero aún se define qué mostrará y cómo se construirá.</p></div>
+<div class="side">
+<div class="card"><h3>Pendiente</h3><p>Alcance e indicadores.</p></div>
+<div class="card"><h3>Pendiente</h3><p>Herramienta de desarrollo.</p></div>
+<div class="card"><h3>Pendiente</h3><p>Enlace de acceso.</p></div>
+</div></div>
+
+</section>
+<section data-n="17" id="adquisiciones" class="slide-x p2">
+<p class="eyebrow">Pilar 2 · Estadístico · Tableros e inteligencia de datos</p>
+<div class="head"><h2>Tablero Adquisiciones</h2><p class="pill st-dev">En desarrollo</p><p class="new">NUEVA</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">La «chequera» visible de la biblioteca: muestra cuánto presupuesto hay para comprar libros y recursos digitales, cuánto se ha gastado y cuánto queda.</p></div>
+<div class="side">
+<div class="card"><h3>Gestionar</h3><p>Organiza el presupuesto de adquisiciones.</p></div>
+<div class="card"><h3>Controlar</h3><p>Vigila la ejecución presupuestal.</p></div>
+<div class="card"><h3>Hacer seguimiento</h3><p>Aplica a recursos bibliográficos y digitales.</p></div>
+</div></div>
+
+</section>
+<section data-n="18" id="estadistico" class="slide-x p2">
+<p class="eyebrow">Pilar 2 · Estadístico · Tableros e inteligencia de datos</p>
+<div class="head"><h2>Tablero Estadístico</h2><p class="pill st-dev">En desarrollo</p><p class="new">NUEVA</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">El panel de control de las cifras de la biblioteca. Reúne las estadísticas en un solo lugar para saber cuántos usuarios activos hay y cómo van los indicadores de gestión.</p></div>
+<div class="side">
+<div class="card"><h3>Hecho en Power BI</h3><p>Consolida, visualiza y analiza la información.</p></div>
+<div class="card"><h3>Usuarios activos</h3><p>Reporta quiénes usan los servicios.</p></div>
+<div class="card"><h3>Filtros útiles</h3><p>Por periodo, sede, programa académico y tipo de usuario.</p></div>
+</div></div>
+
+</section>
+<section data-n="19" id="koha" class="slide-x p2">
+<p class="eyebrow">Pilar 2 · Estadístico · Integraciones y procesos técnicos</p>
+<div class="head"><h2>Integración Koha</h2><p class="pill st-dev">En desarrollo</p><p class="new">NUEVA</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Koha es el sistema donde vive el catálogo y los préstamos. Este proyecto lo conecta con el resto de herramientas para que la información fluya sola, sin copiar datos a mano.</p></div>
+<div class="side">
+<div class="card"><h3>Formularios y portales</h3><p>Los datos de Koha llegan a donde se necesitan.</p></div>
+<div class="card"><h3>Tableros y asistentes</h3><p>Alimenta las herramientas de análisis y de IA.</p></div>
+<div class="card"><h3>Automatizaciones</h3><p>Base para los flujos institucionales.</p></div>
+</div></div>
+
+</section>
+<section data-n="20" id="nexus" class="slide-x p2" data-transition="fade">
+<p class="eyebrow">Pilar 2 · Automatizaciones</p>
+<div class="head"><h2>NexusScript</h2><p class="pill st-op">En operación</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">El «motor» detrás de las solicitudes. Son scripts que conectan Google Forms, Sheets y Gmail para que los pasos repetitivos se hagan solos: avisar, registrar y responder.</p></div>
+<div class="side">
+<div class="card"><h3>Menos trabajo manual</h3><p>Reduce la carga operativa.</p></div>
+<div class="card"><h3>Avisos más rápidos</h3><p>Agiliza las notificaciones.</p></div>
+<div class="card"><h3>Todo queda registrado</h3><p>Garantiza el registro sistemático de datos.</p></div>
+</div></div>
+
+</section>
+<section data-n="21" id="reserva" class="slide-x p2">
+<p class="eyebrow">Pilar 2 · Automatizaciones · Solicitudes</p>
+<div class="head"><h2>Reserva de Espacios</h2><p class="pill st-op">En operación</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Reservar una sala de estudio, un computador o un espacio colaborativo sin llamadas ni papeles: se pide en línea y el sistema agenda.</p></div>
+<div class="side">
+<div class="card"><h3>Salas de estudio</h3><p>Para trabajo individual o en grupo.</p></div>
+<div class="card"><h3>Computadores</h3><p>Reserva del equipo que necesitas.</p></div>
+<div class="card"><h3>Espacios colaborativos</h3><p>Agendamiento automático desde el botón «Reservar Espacio».</p></div>
+</div></div>
+
+</section>
+<section data-n="22" id="marketing-acred" class="slide-x p2">
+<p class="eyebrow">Pilar 2 · Automatizaciones · Solicitudes</p>
+<div class="head"><h2>Marketing y Acreditación</h2><p class="pill st-doc">Por definir</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Dos flujos de solicitud que van a ordenar los pedidos de piezas de marketing y de información para acreditación. Están previstos, pero aún falta definirlos por completo.</p></div>
+<div class="side">
+<div class="card"><h3>Pendiente</h3><p>Alcance y responsables.</p></div>
+<div class="card"><h3>Pendiente</h3><p>Formulario de entrada.</p></div>
+<div class="card"><h3>Pendiente</h3><p>Enlace de acceso.</p></div>
+</div></div>
+
+</section>
+<section data-n="23" id="digitk" class="slide-x p2">
+<p class="eyebrow">Pilar 2 · Automatizaciones · NexusScript</p>
+<div class="head"><h2>Solicitudes: DigitK</h2><p class="pill st-dev">En desarrollo</p><p class="new">NUEVA</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Una ventanilla automática para todo lo que tiene que ver con el repositorio institucional DigitK: llega la solicitud, se asigna a alguien y se sabe en qué va.</p></div>
+<div class="side">
+<div class="card"><h3>Recibir</h3><p>Entrada ordenada de solicitudes.</p></div>
+<div class="card"><h3>Asignar</h3><p>Cada pedido llega a la persona indicada.</p></div>
+<div class="card"><h3>Hacer seguimiento</h3><p>Se puede ver el estado de cada caso.</p></div>
+</div></div>
+
+</section>
+<section data-n="24" id="formacion" class="slide-x p2">
+<p class="eyebrow">Pilar 2 · Automatizaciones · Solicitudes</p>
+<div class="head"><h2>Formación de Usuarios</h2><p class="pill st-dev">En desarrollo</p><p class="new">NUEVA</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Un solo lugar para pedir capacitaciones a la biblioteca, en vez de correos sueltos. Docentes, programas y dependencias envían su solicitud ahí.</p></div>
+<div class="side">
+<div class="card"><h3>Docentes</h3><p>Piden formación para sus clases.</p></div>
+<div class="card"><h3>Programas</h3><p>Solicitan capacitaciones para sus estudiantes.</p></div>
+<div class="card"><h3>Dependencias</h3><p>Todo se centraliza en una sola herramienta.</p></div>
+</div></div>
+
+</section>
+<section data-n="25" id="flujos" class="slide-x p2">
+<p class="eyebrow">NexusScript · Así funciona por dentro</p>
+<h2 style="font-size:72px;margin-bottom:36px">Tres automatizaciones en acción</h2>
+<p class="flowtitle">1. Turnos y agendamiento</p>
+<p class="flowdesc">Captura solicitudes presenciales, calcula el turno en la cola y avisa por correo en tiempo real.</p>
+<div class="flow" style="margin-bottom:28px">
+<div class="step"><h3>Formulario</h3><p>El usuario llena Google Forms</p></div>
+<div class="step"><h3>Apps Script</h3><p>Calcula turno y cola</p></div>
+<div class="step"><h3>Correo</h3><p>Notificación inmediata</p></div>
+<div class="step"><h3>Registro</h3><p>Google Sheets / Looker</p></div>
+</div>
+<p class="flowtitle">2. Evaluación de proveedores</p>
+<p class="flowdesc">Calcula automáticamente los puntajes de proveedores de bases de datos y recursos digitales.</p>
+<div class="flow" style="margin-bottom:28px">
+<div class="step"><h3>Evaluación</h3><p>Criterios del analista</p></div>
+<div class="step"><h3>Cálculo</h3><p>Ponderación e índices</p></div>
+<div class="step"><h3>Reporte</h3><p>Consolidado ejecutivo</p></div>
+<div class="step"><h3>Decisión</h3><p>Renovar o no</p></div>
+</div>
+<p class="flowtitle">3. Paz y salvo automático</p>
+<div class="flow">
+<div class="step"><h3>Solicitud</h3><p>Formulario de grado</p></div>
+<div class="step"><h3>Verificación</h3><p>Estado en el sistema</p></div>
+<div class="step"><h3>PDF</h3><p>Documento con sello digital</p></div>
+<div class="step"><h3>Envío</h3><p>Llega al correo</p></div>
+</div>
+</section>
+<section data-n="26" id="p3-resumen" class="slide-x p3" data-transition="fade">
+<p class="eyebrow">Pilar 3</p>
+<h2>Academia</h2>
+<p class="sub" style="margin-top:16px">Conocimiento que inspira, comunidades que transforman. Tres iniciativas:</p>
+<div class="tiles3">
+<div class="tile" style="min-height:340px"><h3 style="font-size:40px">Colecciones con Sentido</h3><p>Catálogo interactivo del acervo físico y digital.</p></div>
+<div class="tile" style="min-height:340px"><h3 style="font-size:40px">Selecciones con Sentido</h3><p>Por definir: aún se precisa su alcance.</p></div>
+<div class="tile" style="min-height:340px"><h3 style="font-size:40px">CINAR Investigación</h3><p>Acompañamiento al ciclo de investigación.</p><p class="new" style="align-self:flex-start">NUEVA</p></div>
+</div>
+</section>
+<section data-n="27" id="colecciones" class="slide-x p3">
+<p class="eyebrow">Pilar 3 · Colecciones con propósito académico</p>
+<div class="head"><h2>Colecciones con Sentido</h2><p class="pill st-op">En operación</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Un catálogo interactivo en BIDIG para descubrir qué libros y recursos tiene la biblioteca, filtrando por asignatura y por ubicación geográfica.</p></div>
+<div class="side">
+<div class="card"><h3>Acervo físico y digital</h3><p>Todo el material en un solo catálogo.</p></div>
+<div class="card"><h3>Filtros avanzados</h3><p>Por asignatura y por ubicación.</p></div>
+<div class="card"><h3>Versión 2 en camino</h3><p>Sistema Integrado de Colecciones: recomendaciones de lectura y conexión más rápida.</p></div>
+</div></div>
+
+</section>
+<section data-n="28" id="selecciones" class="slide-x p3">
+<p class="eyebrow">Pilar 3 · Colecciones con propósito académico</p>
+<div class="head"><h2>Selecciones con Sentido</h2><p class="pill st-doc">Por definir</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Una iniciativa hermana de Colecciones con Sentido. Antes de avanzar hay que aclarar en qué se diferencia de ella y qué aporta.</p></div>
+<div class="side">
+<div class="card"><h3>Pendiente</h3><p>Diferencia frente a Colecciones con Sentido.</p></div>
+<div class="card"><h3>Pendiente</h3><p>Alcance.</p></div>
+<div class="card"><h3>Pendiente</h3><p>Enlace de acceso.</p></div>
+</div></div>
+
+</section>
+<section data-n="29" id="cinar" class="slide-x p3">
+<p class="eyebrow">Pilar 3 · Acompañamiento a la investigación</p>
+<div class="head"><h2>CINAR · Investigación</h2><p class="pill st-dev">En desarrollo</p><p class="new">NUEVA</p></div>
+<div class="body">
+<div class="lead"><p class="k">En palabras simples</p><p class="big">Un acompañante para investigar de principio a fin: desde buscar y evaluar información hasta publicar y medir qué tanto impacta tu trabajo.</p></div>
+<div class="side">
+<div class="card"><h3>Buscar y evaluar</h3><p>Encontrar información confiable y gestionar referencias.</p></div>
+<div class="card"><h3>Ciencia abierta</h3><p>Dar visibilidad a los resultados.</p></div>
+<div class="card"><h3>Publicar y medir</h3><p>Publicación y medición del impacto académico.</p></div>
+</div></div>
+
+</section>
+<section data-n="30" id="estado" class="slide-x p2 compact"data-transition="fade">
+<p class="eyebrow">Estado del ecosistema</p>
+<h2 style="margin-bottom:48px">¿En qué punto estamos?</h2>
+<div class="cols">
+<div class="col"><h3>En operación</h3>
+<div class="row"><p>ApropIA</p></div>
+<div class="row"><p>BiblioClick</p></div>
+<div class="row"><p>Intellectus (5 agentes)</p></div>
+<div class="row"><p>Gestión BIDIG</p></div>
+<div class="row"><p>Tablero SROI</p></div>
+<div class="row"><p>Reserva de Espacios</p></div>
+<div class="row"><p>Colecciones con Sentido</p></div>
+</div>
+<div class="col"><h3>En desarrollo</h3>
+<div class="row"><p>Autopréstamo</p></div>
+<div class="row"><p>Autoarchivo DigitK</p></div>
+<div class="row"><p>Tablero Estadístico y Adquisiciones</p></div>
+<div class="row"><p>Integración Koha</p></div>
+<div class="row"><p>Solicitudes DigitK y Formación</p></div>
+<div class="row"><p>CINAR · Investigación</p></div>
+<div class="row"><p>Catalogación IA · Colecciones V2</p></div>
+</div>
+<div class="col"><h3>Por documentar</h3>
+<div class="row"><p>Librín</p></div>
+<div class="row"><p>Tablero Procesos Técnicos</p></div>
+<div class="row"><p>Solicitudes Marketing</p></div>
+<div class="row"><p>Solicitudes Acreditación</p></div>
+<div class="row"><p>Selecciones con Sentido</p></div>
+</div>
+</div>
+
+</section>
+<section data-n="31" id="equipo" class="slide-x p1">
+<p class="eyebrow">Liderazgo y gestión</p>
+<h2 style="margin-bottom:24px">Equipo de trabajo</h2>
+<p class="sub">El equipo multidisciplinario detrás de la conceptualización, desarrollo e implementación de BiblioNova.</p>
+<div class="tiles">
+<div class="tile"><h3>Andrea Pumarejo</h3><p>Coordinadora</p></div>
+<div class="tile"><h3>Rosa Fermina</h3><p>Subdirectora de Bibliotecas Areandina</p></div>
+<div class="tile"><h3>Cristian Cardenas</h3><p>Auxiliar</p></div>
+<div class="tile"><h3>William Saboya</h3><p>Analista</p></div>
+<div class="tile"><h3>Alejandro Labrada</h3><p>Analista</p></div>
+<div class="tile"><h3>Manuela Londoño</h3><p>Auxiliar de Biblioteca · Pereira</p></div>
+<div class="tile"><h3>Miguel Fernando Romero</h3><p>Auxiliar de Biblioteca · Bogotá</p></div>
+</div>
+</section>
+<section data-n="32" id="cierre" class="slide-x dark" data-transition="fade" style="justify-content:center">
+<p class="eyebrow" style="color:#F29A2E">Gracias</p>
+<h2 style="font-size:150px;margin-bottom:40px">Biblio<span style="color:#E6007E">Nova</span></h2>
+<p style="font-size:44px;line-height:1.3;margin:0 0 56px;width:1400px;color:#DCE3EC">Tecnología, datos y conocimiento al servicio de la comunidad Areandina.</p>
+<p style="font-size:32px;margin:0;color:#B9C3D1">Explora el tablero completo: bibliotecas-areandina.github.io/BIBLIONOVA</p>
+</section>
+</div>
+<div id="bar"><i></i></div><div id="hint">← → para navegar · F pantalla completa</div>
+<script>
+const S=[...document.querySelectorAll('section.slide-x')];let i=0;
+const hash=parseInt(location.hash.slice(1));if(hash>0&&hash<=S.length)i=hash-1;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);S.forEach(s=>s.style.transform='translate(-50%,-50%) scale('+k+')')}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('active',j===i));
+document.querySelector('#bar i').style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);
+else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+document.addEventListener('click',e=>{show(e.clientX<innerWidth/3?i-1:i+1)});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(d<0?i+1:i-1)});
+fit();show(i);
+</script></body></html>
