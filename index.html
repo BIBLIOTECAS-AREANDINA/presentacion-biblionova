@@ -93,6 +93,7 @@ section.dark::before,section.dark::after{color:#B9C3D1}
 .dc p{font-size:28px;line-height:1.35;margin:0;color:#22344D}
 .dc .dk{font-size:22px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#566478;margin:6px 0 0}
 .need{background:var(--t);border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.more{font-size:30px;font-weight:700;margin:0;padding:14px 0;text-align:center;border-radius:40px;background:#E6007E;color:#FBFAF7}
 .agt .tile{padding:22px 24px;gap:8px}
 .agt .tile h3{font-size:30px;line-height:1.15}
 .agt .tile p{font-size:24px;line-height:1.3}
@@ -177,7 +178,9 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 .card:hover,.dc:hover,.tile:hover,.row:hover,.ini:hover,.esp:hover,.step:hover{transform:translateY(-6px);box-shadow:0 16px 34px #22344D26;border-color:var(--c,#E6007E)}
 .chip:hover{background:#F29A2E;transform:scale(1.1)}
 .stat:hover{transform:translateY(-6px)}
-[data-go]{cursor:pointer}
+[data-go],[data-href]{cursor:pointer}
+.tile[data-href]:hover::after{content:"Abrir proyecto ↗";font-size:24px;font-weight:700;color:var(--d,#C4006C)}
+.more:hover{background:#C4006C;transform:scale(1.04)}
 .tile[data-go]:hover::after,.row[data-go]:hover::after,.ini[data-go]:hover::after{content:"Ver detalle →";font-size:24px;font-weight:700;color:var(--d,#C4006C)}
 #mbtn,#back{position:fixed;top:14px;z-index:20;border:0;border-radius:24px;padding:10px 20px;font:700 16px 'DM Sans',sans-serif;cursor:pointer;background:#22344Dcc;color:#fff;backdrop-filter:blur(6px)}
 #mbtn{right:14px}#back{left:14px;display:none;background:#E6007Ecc}
@@ -328,6 +331,7 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 <section data-n="8" id="estado" class="slide-x p2 compact" data-transition="fade">
 <p class="eyebrow">Estado del ecosistema</p>
 <h2 style="margin-bottom:48px">¿En qué punto estamos?</h2>
+<p class="more" data-go="mas-proyectos" style="position:absolute;left:1352px;top:150px;width:440px">Ver más proyectos →</p>
 <div class="cols">
 <div class="col"><h3>En operación</h3>
 <div class="row"><p>ApropIA</p></div>
@@ -357,7 +361,23 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 </div>
 
 </section>
-<section data-n="9" id="herramientas" class="slide-x p2" data-transition="fade">
+<section data-n="9" id="mas-proyectos" class="slide-x p2" data-transition="fade">
+<p class="eyebrow">Ver más · GitHub de Bibliotecas Areandina</p>
+<h2 style="font-size:64px;margin-bottom:28px">Más proyectos del ecosistema</h2>
+<div class="tiles3 agt" style="gap:20px">
+<div class="tile" data-href="https://bibliotecas-areandina.github.io/reunir-ill-system/"><p class="tag">Préstamo interbibliotecario</p><h3>Sistema ILL · REUNIR</h3><p>Préstamo interbibliotecario en Apps Script, con presentación web.</p></div>
+<div class="tile" data-href="https://bibliotecas-areandina.github.io/chatbot/"><p class="tag">Inteligencia artificial</p><h3>Librín · Chatbot</h3><p>Chatbot de la biblioteca digital Areandina (Express, Groq y n8n).</p></div>
+<div class="tile" data-href="https://github.com/BIBLIOTECAS-AREANDINA/Seleciones-con-sentido"><p class="tag">Colecciones</p><h3>Selecciones con Sentido</h3><p>Solicitudes bibliográficas en Apps Script y Google Sheets.</p></div>
+<div class="tile" data-href="https://github.com/BIBLIOTECAS-AREANDINA/digitk-cargue-repositorio"><p class="tag">Repositorio</p><h3>Cargue a DigitK</h3><p>Formulario con PDFs, orden automático en Drive y avisos por sede.</p></div>
+<div class="tile" data-href="https://bibliotecas-areandina.github.io/BibliometriX/"><p class="tag">Investigación</p><h3>BibliometriX</h3><p>Análisis bibliométrico para exportaciones de Scopus y Web of Science.</p></div>
+<div class="tile" data-href="https://bibliotecas-areandina.github.io/AnalisisCuant/"><p class="tag">Investigación</p><h3>AnalisisCuant</h3><p>Estadística cuantitativa en el navegador: pruebas t, ANOVA, regresión y más.</p></div>
+<div class="tile" data-href="https://bibliotecas-areandina.github.io/Generador-ndice-H/"><p class="tag">Investigación</p><h3>Generador de índice h</h3><p>Calcula los índices h, g e i10 desde Excel o CSV.</p></div>
+<div class="tile" data-href="https://bibliotecas-areandina.github.io/aulas-inteligentes-gems/"><p class="tag">Formación</p><h3>Aulas inteligentes · Gems</h3><p>Gems de Gemini para actividades del intersemestral.</p></div>
+<div class="tile" data-href="https://bibliotecas-areandina.github.io/Ruta-informacional-/"><p class="tag">Formación</p><h3>Ruta informacional</h3><p>Guía interactiva de ciencia abierta: dónde publicar, datos y huella.</p></div>
+</div>
+
+</section>
+<section data-n="10" id="herramientas" class="slide-x p2" data-transition="fade">
 <p class="eyebrow">Herramientas</p>
 <h2 style="font-size:72px;margin-bottom:24px">Con qué construimos BiblioNova</h2>
 <p class="sub" style="font-size:32px;margin-bottom:36px">Recursos tecnológicos que ya tiene la institución, combinados para automatizar, analizar datos y apoyarnos en inteligencia artificial.</p>
@@ -372,7 +392,7 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 </div>
 
 </section>
-<section data-n="10" class="slide-x" id="dificultades" data-transition="fade">
+<section data-n="11" class="slide-x" id="dificultades" data-transition="fade">
 <p class="eyebrow" style="color:#C4006C">Dificultades</p>
 <h2 style="font-size:72px;margin-bottom:40px">Lo que nos limita y lo que necesitamos</h2>
 <div class="dgrid">
@@ -397,7 +417,7 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 </div>
 
 </section>
-<section data-n="11" id="equipo" class="slide-x p1">
+<section data-n="12" id="equipo" class="slide-x p1">
 <p class="eyebrow">Liderazgo y gestión</p>
 <h2 style="margin-bottom:24px">Equipo de trabajo</h2>
 <p class="sub">El equipo multidisciplinario detrás de la conceptualización, desarrollo e implementación de BiblioNova.</p>
@@ -411,7 +431,7 @@ section.dark>*:not(.blob){position:relative;z-index:1}
 <div class="tile"><h3>Miguel Fernando Romero</h3><p>Auxiliar de Biblioteca · Bogotá</p></div>
 </div>
 </section>
-<section data-n="12" id="cierre" class="slide-x dark" data-transition="fade" style="justify-content:center"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+<section data-n="13" id="cierre" class="slide-x dark" data-transition="fade" style="justify-content:center"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
 <p class="eyebrow" style="color:#F29A2E">Gracias</p>
 <h2 style="font-size:150px;margin-bottom:40px">Biblio<span style="color:#E6007E">Nova</span></h2>
 <p style="font-size:44px;line-height:1.3;margin:0 0 56px;width:1400px;color:#DCE3EC">Tecnología, datos y conocimiento al servicio de la comunidad Areandina.</p>
@@ -437,7 +457,8 @@ const KEYS={'ApropIA':'apropia','BiblioClick':'biblioclick','Intellectus':'intel
 const keys=Object.keys(KEYS).sort((a,b)=>b.length-a.length);
 document.querySelectorAll('.tile,.row,.ini').forEach(el=>{const h=el.querySelector('h3,p');if(!h)return;const t=h.textContent.trim();const k=keys.find(k=>t.startsWith(k));
  if(k&&idx(KEYS[k])>=0&&el.closest('section').id!==KEYS[k]){el.dataset.go=KEYS[k]}});
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.stopPropagation();go(g.dataset.go);return}
+document.addEventListener('click',e=>{const hr=e.target.closest('[data-href]');if(hr){e.stopPropagation();window.open(hr.dataset.href,'_blank','noopener');return}
+ const g=e.target.closest('[data-go]');if(g){e.stopPropagation();go(g.dataset.go);return}
  if(e.target.closest('#menu,#mbtn,#back'))return;show(e.clientX<innerWidth/3?i-1:i+1)});
 const m=$('#menu'),mg=m.querySelector('.g');
 S.forEach((s,j)=>{const a=document.createElement('a');const pc=(s.className.match(/\bp[123]\b/)||[''])[0];a.className=pc;
